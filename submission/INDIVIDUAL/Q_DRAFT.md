@@ -1,4 +1,4 @@
-# Phân tích cá nhân · Vũ Ngọc Quỳnh Anh · MSHV 2202603875 (mã gốc 2A202603875) · vai P2 + P5
+# Phân tích cá nhân · Nguyễn Thảo Quyên · MSHV _(điền)_ · vai P2 + P5
 
 > Cột MSHV trong `TEAM.md` chỉ nhận chữ số, nên ghi `2202603875` (bỏ chữ A), cùng cách `python run.py slice --mshv` xử lý.
 
