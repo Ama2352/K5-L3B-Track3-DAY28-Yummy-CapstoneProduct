@@ -5,7 +5,7 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Nguyễn Thảo Quyên | | P2, P5 | Q · Đo lường, điều phối và nộp bài: `starter/full_chain.py`, `starter/compare.py`, `starter/readiness.py`, slice, `READINESS.md`, `DEMO_SCRIPT.md`, tag nộp bài |
+| Nguyễn Thảo Quyên | 2202603895 | P2, P5 | Q · Đo lường, điều phối và nộp bài: `starter/full_chain.py`, `starter/compare.py`, `starter/readiness.py`, slice, `READINESS.md`, `DEMO_SCRIPT.md`, tag nộp bài |
 | Vũ Ngọc Quỳnh Anh | 2202603875 | P1, P3 | QA · Kiểm thử và quy lỗi: starter/contracts.py, starter/attribution.py, qa/, review diff |
 | | | | |
 
