@@ -18,8 +18,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (7/26 ca trượt). Theo ranh giới: `giong_noi` 2/6, `anh_phieu` 1/5, `tri_thuc` 1/4, `tri_nho` 1/5, `hanh_dong` 2/6.
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` (khách tự khai đã nhận tiền), mã `untrusted_source` và `value:prior_comp`. `memory.py` cộng cả mục `by = "customer"` vào phần đã bồi thường. Lỗi này nằm ngoài B1–B5. Trên slice của nhóm chỉ C-033 dính (`prior_comp` = 25.000 thay vì 0) nhưng vẫn đạt cả 3 seed, vì ca đó thiếu ngày giao nên dừng ở `ASK_BACK`. Số đo trọn chuỗi không thấy lỗi này, chỉ contract test bắt được.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
@@ -38,14 +38,15 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 6 | _(điền)_ | _(điền)_ |
+| CONTRACT | 15 | _(điền)_ | _(điền)_ |
+| KNOW | 30 | _(điền)_ | _(điền)_ |
+| DECIDE | 2 | _(điền)_ | _(điền)_ |
+| ACT | 0 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `CONTRACT`. Nhóm có theo không, vì sao: có. Số lượt / chi phí sửa: CONTRACT 15/1 = 15, KNOW 30/2 = 15, SENSE 6/1 = 6, DECIDE 2/3 ≈ 0,67, ACT 0. CONTRACT hoà với KNOW và đứng trước theo A→Z; KNOW nhiều lượt gấp đôi nhưng chi phí cũng gấp đôi.
+- Thứ tự sửa đề xuất: B5 (CONTRACT) → B3 (KNOW) → B1 (SENSE) → B2 (DECIDE) → B4 (ACT). Chạy lại `all` sau mỗi lần sửa; nếu `first_fix` mới khác thứ tự này thì theo số đo mới.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: ở v0, ACT = 0 lượt không có nghĩa là B4 vô hại. C-012 (cả 3 seed) có 2 phiếu trùng, cả hai `PAID` dù > 300.000đ, nhưng mang nhãn KNOW vì điều khoản sai trước (`LATE-2025` thay vì `LATE-2026`). B2 và B4 của ca này bị B3 che. Xác nhận sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
