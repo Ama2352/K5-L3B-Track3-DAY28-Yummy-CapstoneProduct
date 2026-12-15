@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,5583 (67/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0,525 (21/40) [0,375; 0,6706] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0,4074 (11/27) / 1,0 (6/6) / 0,5714 (4/7) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,39 (tổng 695,95 / 67 lượt) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1742 / 2435 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 v0 = 52,5% (manifest `bd7cb3bb`, 3 seed), cao hơn cận trên của dự đoán (40–50%) một chút. Ca thiếu (ASK_BACK) đạt 6/6 vì dừng sớm, không đi qua KNOW/DECIDE/ACT; ca đúng chỉ 11/27 vì phải qua đủ 6 phần. Mọi ca có thẻ `date_dash` (6/6), `spoken_zero` (2/2), `timeout` (1/1) đều trượt, `new_policy` trượt 12/17: mỗi lỗi chỉ chạm một nhóm ca nhỏ, nhưng cộng lại làm gần nửa slice trượt. pass@1 (0,558) gần pass^3 (0,525) cho thấy v0 trượt ổn định (sai do code, không do ngẫu nhiên); riêng C-001 trượt 1/3 seed.
 
 ## 4. Quy lỗi (CP3)
 
