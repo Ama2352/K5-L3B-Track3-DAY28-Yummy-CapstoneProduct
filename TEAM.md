@@ -5,6 +5,7 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
+| Vũ Ngọc Quỳnh Anh | 2202603875 | P2, P5 | Q · Đo lường, điều phối và nộp bài: `starter/full_chain.py`, `starter/compare.py`, `starter/readiness.py`, slice, `READINESS.md`, `DEMO_SCRIPT.md`, tag nộp bài |
 | | | | |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
