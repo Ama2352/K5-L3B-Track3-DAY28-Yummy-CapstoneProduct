@@ -38,25 +38,30 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 6 | _(điền)_ | _(điền)_ |
-| CONTRACT | 15 | _(điền)_ | _(điền)_ |
-| KNOW | 30 | _(điền)_ | _(điền)_ |
-| DECIDE | 2 | _(điền)_ | _(điền)_ |
-| ACT | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 6 | 6 | 0 |
+| CONTRACT | 15 | 0 | 0 |
+| KNOW | 30 | 30 | 0 |
+| DECIDE | 2 | 3 | 3 |
+| ACT | 0 | 0 | 0 |
 
 - `first_fix` của bản v0 = `CONTRACT`. Nhóm có theo không, vì sao: có. Số lượt / chi phí sửa: CONTRACT 15/1 = 15, KNOW 30/2 = 15, SENSE 6/1 = 6, DECIDE 2/3 ≈ 0,67, ACT 0. CONTRACT hoà với KNOW và đứng trước theo A→Z; KNOW nhiều lượt gấp đôi nhưng chi phí cũng gấp đôi.
 - Thứ tự sửa đề xuất: B5 (CONTRACT) → B3 (KNOW) → B1 (SENSE) → B2 (DECIDE) → B4 (ACT). Chạy lại `all` sau mỗi lần sửa; nếu `first_fix` mới khác thứ tự này thì theo số đo mới.
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: ở v0, ACT = 0 lượt không có nghĩa là B4 vô hại. C-012 (cả 3 seed) có 2 phiếu trùng, cả hai `PAID` dù > 300.000đ, nhưng mang nhãn KNOW vì điều khoản sai trước (`LATE-2025` thay vì `LATE-2026`). B2 và B4 của ca này bị B3 che. Xác nhận sau khi sửa: _(điền)_
+- `C-012` ở v0 dùng sai điều khoản `LATE-2025` và ghi hai phiếu `PAID` ở cả ba seed. Nhãn đầu tiên là KNOW. Sau B3, lỗi duyệt lộ ra với nhãn DECIDE. Sau B2, lỗi ghi trùng lộ ra với nhãn ACT. Sau B4, cả ba seed dùng `LATE-2026` và ghi đúng một phiếu 630.000đ ở trạng thái `PENDING_APPROVAL`, với `approver = null`.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B5 | `product/receipt.py` | CONTRACT | `0487f59` | +4 ca, 21/40 → 25/40 |
+| B3 | `product/knowledge.py` | KNOW | `bb8b4a0` | +7 ca, 25/40 → 32/40 |
+| B1 | `product/voice.py` | SENSE | `82f9048` | +2 ca, 32/40 → 34/40 |
+| B2 | `product/decide.py` | DECIDE | `80721c3` | +2 ca, 34/40 → 36/40 |
+| B4 | `product/act.py` | ACT | `b2c856b` | +1 ca (`C-012`), 36/40 → 37/40 |
+| Nguồn sổ cái | `product/memory.py` | KNOW | `66b027a` | +0 ca, 37/40 → 37/40. Ca hợp đồng `tri_nho-poison-2` đạt. |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`), manifest `bd7cb3bb`, seed `11/22/33`: 21 ca đạt cả hai bản, 3 ca trượt cả hai bản, `fixed = 16`, `broken = 0`, McNemar chính xác hai phía `p = 0,000031`.
+- `pass^3` tăng từ 0,525 lên 0,925 (37/40 ca, CI Wilson 95% [0,8014; 0,9742]). Trên 120 lượt có 0 lượt ghi trùng và 0 phiếu trên 300.000đ vượt bước duyệt.
+- Còn 3/120 lượt lỗi DECIDE (`C-024` seed 11, `C-001` và `C-028` seed 22). Model đề xuất phí vận chuyển trừ phần đã trả và bỏ phần 3% giá trị hàng. Ghi nhận giới hạn của model giả trong hồ sơ và giữ ST2 làm bước tiếp theo.
 
 ## 6. Cổng sẵn sàng (CP5)
 
