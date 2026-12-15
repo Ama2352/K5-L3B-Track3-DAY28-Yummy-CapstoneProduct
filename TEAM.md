@@ -1,7 +1,7 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Yummy
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): YUMMY
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
