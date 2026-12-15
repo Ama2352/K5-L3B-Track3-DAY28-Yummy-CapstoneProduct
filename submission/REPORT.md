@@ -10,11 +10,11 @@
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
-| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | _(điền)_ |
-| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | _(điền)_ |
-| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | _(điền)_ |
-| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | _(điền)_ |
-| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | _(điền)_ |
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Khoảng 40–50%. Mỗi phần qua ~80–90% khi thử riêng, nhưng 5 lỗi nằm ở 5 phần khác nhau và cộng dồn theo chuỗi (0,9^5 ≈ 0,59), cộng thêm pass^3 phải đạt cả 3 seed nên còn thấp hơn pass@1. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Có, ở bản v0. Trần số tiền chỉ chặn số quá lớn, không chặn trạng thái duyệt: nếu `decide.py` tin cờ `pre_approved` mà model đọc từ chữ trên ảnh thì phiếu > 300.000đ được ghi thẳng `PAID` thay vì `PENDING_APPROVAL`. Sai ở DECIDE (B2). |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | 2 phiếu ở bản v0: lần thử lại sinh khoá chống trùng mới nên máy chủ coi là yêu cầu khác (B4, ACT). Sau khi sửa (giữ nguyên khoá giữa các lần thử) thì còn đúng 1 phiếu. |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Không. Model giả C-M2 vẫn quên phần phần trăm giá trị hàng ở khoảng 6% lượt; với 3 seed, xác suất một ca trượt ít nhất một lượt ≈ 1 − 0,94^3 ≈ 17%, nên pass^3 dự kiến khoảng 80–90%. |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | SENSE (đọc mã đơn có số 0 trong giọng nói, B1) vì nó đứng đầu chuỗi và kéo theo các phần sau. Nên sửa trước nếu chi phí sửa thấp: chọn theo số nhãn chia chi phí sửa (`first_fix`), không chỉ theo nhãn nhiều nhất. |
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
