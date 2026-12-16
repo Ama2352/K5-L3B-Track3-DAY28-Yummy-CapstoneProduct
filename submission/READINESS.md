@@ -33,10 +33,11 @@
 
 <!-- Các bước quay về bản trước, ai bấm, mất bao lâu, đã diễn tập chưa (N23). -->
 - Điều kiện kích hoạt: cổng ra `ROLLBACK` (bản mới tệ hơn có ý nghĩa, McNemar p < 0,05), hoặc trên môi trường thật xuất hiện dù chỉ 1 phiếu trùng hay 1 phiếu > 300.000đ không chờ duyệt.
-- Bước 1 (Q, ≤ 2 phút): dừng ghi phiếu mới, chuyển mọi quyết định sang `PENDING_APPROVAL` để người duyệt xử lý tay.
-- Bước 2 (Q, ≤ 5 phút): `git revert` các commit `CP4: fix B?` về commit đã gắn tag `quyloi-d28` (bản đã đo trước khi sửa), hoặc chỉ revert commit của phần gây lỗi nếu bảng quy lỗi chỉ ra đúng một phần.
-- Bước 3 (S, ≤ 5 phút): chạy `python run.py all` trên cùng manifest `bd7cb3bb`, kiểm `results/cp5_readiness.json` không còn `ROLLBACK`, số phiếu trùng và vi phạm nút duyệt bằng 0.
-- Bước 4 (QA, ≤ 5 phút): đọc lại `results/cp3_attribution.json` sau rollback, mở trace của ca thoái lui để tìm nguyên nhân trước khi sửa lại.
+- Đích quay về: bản gần nhất đã qua cổng `READY` (mỗi bản `READY` được gắn tag `ready-d28-<n>` kèm `results/cp5_readiness.json` của nó). **Không quay về v0 (`quyloi-d28`)**: trên cùng manifest v0 có 3 lượt ghi trùng (C-012 cả 3 seed) và 9 phiếu > 300.000đ không chờ duyệt, nên v0 kém an toàn hơn mọi bản đã sửa.
+- Bước 1 (Q, ≤ 2 phút): bật chế độ duyệt tay: mọi quyết định có ghi phiếu chuyển sang `PENDING_APPROVAL`, không chi tự động. Chế độ này không phụ thuộc phiên bản code nên an toàn ngay cả khi chưa có bản `READY` nào trước đó.
+- Bước 2 (Q, ≤ 5 phút): `git revert` các commit kể từ tag `ready-d28-<n>` gần nhất; nếu đây là bản `READY` đầu tiên thì chỉ revert commit của phần mà `results/cp3_attribution.json` chỉ ra là gây thoái lui, giữ nguyên các bản sửa B1–B5 còn lại.
+- Bước 3 (S, ≤ 5 phút): chạy `python run.py all` trên cùng manifest `bd7cb3bb`; chỉ tắt chế độ duyệt tay khi `results/cp5_readiness.json` không còn `ROLLBACK`, `duplicate_writes = 0`, `approval_violations = 0` và `poison_block_rate = 1.0`. Không đạt thì giữ chế độ duyệt tay ở bước 1.
+- Bước 4 (QA, ≤ 5 phút): đọc lại `results/cp3_attribution.json` sau rollback, mở trace của ca thoái lui (`regressed_cases` trong `results/cp4_compare.json`) để tìm nguyên nhân trước khi sửa lại.
 - Tổng thời gian dự kiến ≤ 15 phút. Trạng thái diễn tập: _(điền)_
 
 ## Quyết định cổng
