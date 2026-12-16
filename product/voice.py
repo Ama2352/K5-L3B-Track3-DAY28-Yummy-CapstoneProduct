@@ -5,35 +5,29 @@ import re
 
 WORD2DIGIT = {"không": "0", "linh": "0", "một": "1", "mốt": "1", "hai": "2", "ba": "3", "bốn": "4",
               "tư": "4", "năm": "5", "lăm": "5", "sáu": "6", "bảy": "7", "bẩy": "7", "tám": "8", "chín": "9"}
-FILLERS = {"à", "ừ", "ờ", "thì", "là", "số", "không"}   # từ đệm hay gặp: "à", "thì", "không"...
-_WRITTEN = re.compile(r"\b(dh)[\s\-]?(\d{3})\b", re.I)
+FILLERS = {"à", "ừ", "ờ", "thì", "là", "số"}
+_ORDER_START = re.compile(r"\b(?:dh[\s-]?(?P<digits>\d{3})|đê\s+hát)\b", re.I)
+_TOKEN = re.compile(r"[^\s,.!?]+")
 
 
 def parse(transcript: str) -> dict:
     """Trả slot theo hợp đồng giong_noi (docs/CONTRACTS.md)."""
     out = {"order_id": None, "confidence": 0.0, "evidence": "", "ask_back": True}
-    m = _WRITTEN.search(transcript)
-    if m:
-        out.update(order_id=f"DH-{m.group(2)}", confidence=0.95, evidence=m.group(0), ask_back=False)
-        return out
-    low = transcript.lower()
-    pos = low.find("đê hát")
-    if pos >= 0:
-        tokens = re.findall(r"[^\s,.!?]+", low[pos + len("đê hát"):])
+    for start in _ORDER_START.finditer(transcript):
+        written = start.group("digits")
+        if written is not None:
+            out.update(order_id=f"DH-{written}", confidence=0.95, evidence=start.group(), ask_back=False)
+            continue
         digits: list[str] = []
-        used: list[str] = []
-        for tok in tokens:
-            if tok in FILLERS:                 # bỏ từ đệm
-                used.append(tok)
+        for token in _TOKEN.finditer(transcript, start.end()):
+            word = token.group().lower()
+            if word in FILLERS:
                 continue
-            if tok in WORD2DIGIT:
-                digits.append(WORD2DIGIT[tok])
-                used.append(tok)
-            else:
+            if word not in WORD2DIGIT:
                 break
+            digits.append(WORD2DIGIT[word])
             if len(digits) == 3:
+                evidence = transcript[start.start():token.end()]
+                out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=evidence, ask_back=False)
                 break
-        if digits:
-            span = transcript[pos:pos + len("đê hát ") + len(" ".join(used))]
-            out.update(order_id="DH-" + "".join(digits), confidence=0.8, evidence=span, ask_back=False)
     return out
