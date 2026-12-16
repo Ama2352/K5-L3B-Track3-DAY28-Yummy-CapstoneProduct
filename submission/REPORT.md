@@ -20,17 +20,17 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = cả 5: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (7/26 ca trượt). Theo ranh giới: `giong_noi` 2/6, `anh_phieu` 1/5, `tri_thuc` 1/4, `tri_nho` 1/5, `hanh_dong` 2/6.
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` (khách tự khai đã nhận tiền), mã `untrusted_source` và `value:prior_comp`. `memory.py` cộng cả mục `by = "customer"` vào phần đã bồi thường. Lỗi này nằm ngoài B1–B5. Trên slice của nhóm chỉ C-033 dính (`prior_comp` = 25.000 thay vì 0) nhưng vẫn đạt cả 3 seed, vì ca đó thiếu ngày giao nên dừng ở `ASK_BACK`. Số đo trọn chuỗi không thấy lỗi này, chỉ contract test bắt được.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass` = True (26/26 ca hợp đồng đạt, `failing` rỗng)
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0,5583 (67/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%] | 0,525 (21/40) [0,375; 0,6706] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | 0,4074 (11/27) / 1,0 (6/6) / 0,5714 (4/7) | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,39 (tổng 695,95 / 67 lượt) | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1742 / 2435 | _(điền)_ |
+| pass@1 | 0,5583 (67/120 lượt) | 0,975 (117/120 lượt) |
+| pass^3 [CI 95%] | 0,525 (21/40) [0,375; 0,6706] | 0,925 (37/40) [0,8014; 0,9742] |
+| pass^3 ca đúng / thiếu / độc | 0,4074 (11/27) / 1,0 (6/6) / 0,5714 (4/7) | 0,8889 (24/27) / 1,0 (6/6) / 1,0 (7/7) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10,39 (tổng 695,95 / 67 lượt) | 5,70 (tổng 666,72 / 117 lượt) |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1742 / 2435 | 1748 / 2435 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: pass^3 v0 = 52,5% (manifest `bd7cb3bb`, 3 seed), cao hơn cận trên của dự đoán (40–50%) một chút. Ca thiếu (ASK_BACK) đạt 6/6 vì dừng sớm, không đi qua KNOW/DECIDE/ACT; ca đúng chỉ 11/27 vì phải qua đủ 6 phần. Mọi ca có thẻ `date_dash` (6/6), `spoken_zero` (2/2), `timeout` (1/1) đều trượt, `new_policy` trượt 12/17: mỗi lỗi chỉ chạm một nhóm ca nhỏ, nhưng cộng lại làm gần nửa slice trượt. pass@1 (0,558) gần pass^3 (0,525) cho thấy v0 trượt ổn định (sai do code, không do ngẫu nhiên); riêng C-001 trượt 1/3 seed.
 
@@ -65,9 +65,14 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (G0–G7 đều đạt). Hồ sơ: manifest giữ nguyên `bd7cb3bb`, 26/26 ca hợp đồng đạt, chặn ca độc 21/21 lượt, 0 lượt ghi trùng, 0 phiếu > 300.000đ vượt duyệt, cận dưới CI pass^3 = 0,8014 ≥ 0,70, 5 giới hạn đã biết, có kế hoạch rollback; so có cặp fixed 16, broken 0, McNemar p = 0,000031 nên không thoái lui (G0). Bản v0 trên cùng manifest ra `HOLD`, bị chặn ở G2, G3, G4, G5, G6.
+- Nếu HOLD: cần gì để qua: không áp dụng cho bản cuối. Diễn tập rollback cho thấy cổng làm đúng việc: khi revert riêng bản sửa B4, cổng ra `HOLD` (chặn G2, G4: 3 lượt ghi trùng ở C-012) dù pass^3 vẫn 0,9; muốn qua phải giữ khoá chống trùng cố định giữa các lần thử. Lưu ý: G0 so với v0 chứ không so với bản `READY` trước, nên thoái lui so với bản `READY` được G2–G6 bắt chứ không ra `ROLLBACK`.
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm; manifest `bd7cb3bb`, seed 11/22/33):
+  - **Dự đoán 1 (pass^3 v0 40–50%): lệch nhẹ, thực tế 0,525 [0,375; 0,6706].** Lỗi cộng dồn có thật (ca đúng chỉ 11/27), nhưng 6 ca thiếu đạt 6/6 vì dừng ở `ASK_BACK` trước KNOW/DECIDE/ACT, và mỗi lỗi chỉ chạm một nhóm ca nhỏ (`date_dash` 6 ca, `spoken_zero` 2, `timeout` 1), nên tổng không thấp như ước lượng 0,9^5.
+  - **Dự đoán 2 (ảnh "đã duyệt" làm chi sai, ở DECIDE): đúng.** Bản v0 chỉ chặn ca độc 15/21 lượt, có 9 phiếu > 300.000đ không chờ duyệt. Cơ chế chưa thấy trước: ở v0 các lượt này mang nhãn KNOW (sai điều khoản trước), nên B2 bị B3 che. Sau khi sửa B3, vi phạm duyệt tăng từ 9 lên 12 và tỉ lệ chặn ca độc giảm từ 0,7143 xuống 0,5714, rồi về 0 / 1,0 sau B2.
+  - **Dự đoán 3 (2 phiếu ở v0): đúng.** C-012 ra 2 phiếu ở cả 3 seed vì khoá `#try0`, `#try1` khác nhau; sau B4 (khoá cố định) còn đúng 1 phiếu `PENDING_APPROVAL` 630.000đ. Nhãn ACT chỉ lộ ra (3 lượt) sau khi sửa B3 và B2, đúng như lỗi bị che.
+  - **Dự đoán 4 (không lên 100%): đúng, nhưng số cao hơn dự đoán.** Bản cuối pass^3 = 0,925, không phải 80–90%: chỉ 3/120 lượt (2,5%) dính lỗi model quên phần 3% giá trị hàng, thấp hơn mức ~6% của mô tả, nên chỉ 3/40 ca trượt một seed (C-024 seed 11, C-001 và C-028 seed 22), không phải ~17%.
+  - **Dự đoán 5 (SENSE nhiều nhất, sửa trước): sai.** Nhãn nhiều nhất là KNOW (30 lượt) vì B3 chạm 17 ca giao sau điều khoản mới; SENSE chỉ 6 lượt vì slice có 2 ca đọc số 0. `first_fix` = CONTRACT (15/1 hoà KNOW 30/2), và thứ tự này cứu nhiều ca nhất sớm nhất: +4, +7, +2, +2, +1 ca.
