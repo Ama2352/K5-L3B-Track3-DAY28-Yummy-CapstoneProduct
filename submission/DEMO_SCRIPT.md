@@ -31,4 +31,6 @@ python -c "import json; d=json.load(open('results/cp2_chain.json')); print(d['ma
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://github.com/Ama2352/K5-L3B-Track3-DAY28-Yummy-CapstoneProduct/blob/main/submission/demo_nhip2_3.mp4
+
+Nhịp 2 (C-009, 1 phút 15 giây) nối nhịp 3 (C-012, 1 phút 30 giây), tổng 2 phút 45 giây, không tiếng.
