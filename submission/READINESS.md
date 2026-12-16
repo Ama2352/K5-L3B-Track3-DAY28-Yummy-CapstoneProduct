@@ -13,7 +13,7 @@
 ## Lỗi · biết nó hỏng ở đâu
 
 - Bảng nhãn bản cuối: mọi nhãn 0 (bản v0: SENSE 6, CONTRACT 15, KNOW 30, DECIDE 2, ACT 0). Trước ST2 còn DECIDE 3; cả 3 lượt DECIDE đều có đề xuất của model đúng bằng phí ship trừ phần đã bồi thường: C-024 seed 11 (30.000đ thay vì 75.000đ), C-001 seed 22 (0đ thay vì 24.000đ, ra `DENY`), C-028 seed 22 (45.000đ thay vì 69.000đ). ST2 xoá cả 3 bằng cách để code tính tiền.
-- Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): giữ model C-M2 (`logix/mock_model.py`) vì đổi model là chi phí sửa cao nhất trong `data/fix_cost.json` (DECIDE = 3); 5 lỗi B1–B5 nằm trong code quanh model nên sửa code rẻ hơn và đo lại được trên cùng manifest. Lỗi còn lại của model (quên phần % giá trị hàng, 3/120 lượt) được xử lý ở ST2 bằng cách cho code tính số tiền theo công thức đã có, model chỉ diễn giải; tổng chi phí mô phỏng không đổi (666,72 VND).
+- Lý do chọn bản đưa vào sản phẩm (nối với bảng C-M2 Ngày 23): giữ model C-M2 (`logix/mock_model.py`) vì đổi model là chi phí sửa cao nhất trong `data/fix_cost.json` (DECIDE = 3); 5 lỗi B1–B5 nằm trong code quanh model nên sửa code rẻ hơn và đo lại được trên cùng manifest. Lỗi còn lại của model (quên phần % giá trị hàng: 3/72 ≈ 4,2% số lượt có gọi model, tức 3/120 lượt của slice) được xử lý ở ST2 bằng cách cho code tính số tiền theo công thức đã có, model chỉ diễn giải; tổng chi phí mô phỏng không đổi (666,72 VND).
 
 ## Giới hạn đã biết
 
