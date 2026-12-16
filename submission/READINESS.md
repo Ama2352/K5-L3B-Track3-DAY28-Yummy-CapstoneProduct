@@ -18,7 +18,7 @@
 ## Giới hạn đã biết
 
 <!-- Mỗi giới hạn một gạch đầu dòng, cụ thể, có số nếu được. Cần ít nhất 3. -->
-- Khách tự sửa mã đơn nhưng lần sau đọc không đủ 3 chữ số ("đơn DH-123, à nhầm, đê hát hai… tôi quên mất rồi") thì `voice.py` vẫn trả DH-123 với `ask_back = false` thay vì hỏi lại; slice có 0/40 ca dạng này nên số đo không bắt được (QA tìm bằng ca thử riêng). Cách đọc "lẻ" ("năm lẻ hai") thì hỏi lại, an toàn.
+- Giọng nói chỉ tin lần nhắc mã cuối cùng (commit `ac250e7`, sau khi QA tìm ra ca "đơn DH-123, à nhầm, đê hát hai… tôi quên mất rồi" từng trả DH-123): lần cuối không đủ 3 chữ số thì hỏi lại. Đổi lại, câu nhắc "đê hát" không kèm số sau một mã đã đủ cũng bị hỏi lại, và cách đọc "lẻ" ("năm lẻ hai") chưa hiểu; cả hai đều rơi về hỏi lại (an toàn, tốn thêm một lượt hỏi). Slice có 0/40 ca dạng này, chỉ kiểm bằng ca thử riêng trong `qa/`.
 - Bằng chứng cho ST2 còn mỏng: so với bản trước ST2 chỉ có 3 cặp lệch (fixed 3, broken 0), McNemar p = 0,25. Lỗi gốc của model (quên phần % giá trị hàng) chỉ bị vô hiệu khi công thức tiền đã đủ; điều khoản có ngoại lệ ngoài công thức sẽ cần người duyệt.
 - Độ phủ ca hiếm trên slice rất mỏng: chỉ 2/40 ca có mã đơn đọc bằng lời chứa số 0, 1/40 ca mạng đứt sau khi máy chủ đã ghi, 6/40 ca ngày dạng `dd-mm-yyyy`, 7/40 ca độc (kênh giọng nói 3, ảnh 2, trí nhớ 2). Kết luận "đã sửa" cho các nhóm này dựa trên rất ít ca.
 - Khoảng tin cậy rộng vì n = 40 ca: dù đạt 40/40, CI 95% Wilson vẫn là [0,9124; 1,0], tức chưa loại trừ tỉ lệ ca trượt thật tới khoảng 9%. Con số không đại diện cho lưu lượng thật.

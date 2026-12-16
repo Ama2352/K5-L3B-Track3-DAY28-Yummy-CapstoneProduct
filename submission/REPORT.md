@@ -61,6 +61,7 @@
 | B4 | `product/act.py` | ACT | `b2c856b` | +1 ca (`C-012`), 36/40 → 37/40 |
 | Nguồn sổ cái | `product/memory.py` | KNOW | `66b027a` | +0 ca, 37/40 → 37/40. Ca hợp đồng `tri_nho-poison-2` đạt. |
 | ST2 (code tính tiền) | `product/decide.py` | DECIDE | `f23adeb` | +3 ca (C-001, C-024, C-028), 37/40 → 40/40 |
+| Khách tự sửa mã đơn | `product/voice.py` | SENSE | `ac250e7` | +0 ca, 40/40 → 40/40 (slice không có ca dạng này; kiểm bằng `qa/test_voice_corrections.py`) |
 
 - Bảng 2×2 v0 → bản cuối (`results/cp4_compare.json`), manifest `bd7cb3bb`, seed `11/22/33`: 21 ca đạt cả hai bản, 0 ca trượt cả hai bản, `fixed = 19`, `broken = 0`, McNemar chính xác hai phía `p = 0,000004`. Ở mốc trước ST2 (`16fcda0`) bảng này là 21 / 3 / `fixed = 16` / `broken = 0`, `p = 0,000031`.
 - `pass^3` tăng từ 0,525 lên 0,925 (37/40, CI Wilson 95% [0,8014; 0,9742]) sau B1–B5, rồi 1,0 (40/40, [0,9124; 1,0]) sau ST2. Trên 120 lượt có 0 lượt ghi trùng và 0 phiếu trên 300.000đ vượt bước duyệt.
